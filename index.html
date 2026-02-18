@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jasa Pembuatan CV Profesional</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f6f9;
+    text-align: center;
+}
+
+header {
+    background: #111827;
+    color: white;
+    padding: 40px 20px;
+}
+
+.container {
+    padding: 40px 20px;
+}
+
+.card {
+    background: white;
+    margin: 20px auto;
+    padding: 25px;
+    border-radius: 10px;
+    max-width: 500px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.price {
+    font-size: 22px;
+    color: #2563eb;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.info-text {
+    margin: 40px 20px 10px;
+    font-size: 14px;
+    color: #555;
+}
+
+.wa-info-btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 18px;
+    background: #25D366;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.model-grid {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+.model-item {
+    cursor: pointer;
+    border-radius: 8px;
+    padding: 8px;
+    width: 150px;
+    text-align: center;
+}
+
+.model-item img {
+    width: 100%;
+    border-radius: 6px;
+    border: 3px solid transparent;
+    transition: 0.3s;
+}
+
+.model-item p {
+    margin: 8px 0 0;
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+    transition: 0.3s;
+}
+
+.model-item input {
+    display: none;
+}
+
+.model-item input:checked + img {
+    border: 3px solid #2563eb;
+}
+
+.model-item input:checked + img + p {
+    color: #2563eb;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    margin-top: 20px;
+}
+
+footer {
+    margin-top: 40px;
+    padding: 20px;
+    background: #111827;
+    color: white;
+}
+</style>
+
+<script>
+function pesan(paket, nameRadio) {
+    var model = document.querySelector('input[name="'+nameRadio+'"]:checked').value;
+    var pesan = "Halo saya mau pesan " + paket + " - " + model;
+    var url = "https://api.whatsapp.com/send?phone=6282325008291&text=" + encodeURIComponent(pesan);
+    window.open(url, "_blank");
+}
+</script>
+
+</head>
+<body>
+
+<header>
+    <h1>Jasa Pembuatan CV Profesional</h1>
+    <p>Pilih model CV sesuai kebutuhanmu</p>
+</header>
+
+<div class="container">
+
+    <!-- BASIC -->
+    <div class="card">
+        <h2>Paket Basic</h2>
+
+        <div class="model-grid">
+            <label class="model-item">
+                <input type="radio" name="basicModel" value="Basic 1" checked>
+                <img src="basic1.jpg">
+                <p>Basic 1</p>
+            </label>
+
+            <label class="model-item">
+                <input type="radio" name="basicModel" value="Basic 2">
+                <img src="basic2.jpg">
+                <p>Basic 2</p>
+            </label>
+        </div>
+
+        <div class="price">Rp25.000</div>
+        <a href="#" class="btn" onclick="pesan('Paket Basic','basicModel')">
+            Pesan Paket Basic
+        </a>
+    </div>
+
+    <!-- PREMIUM -->
+    <div class="card">
+        <h2>Paket Premium</h2>
+
+        <div class="model-grid">
+            <label class="model-item">
+                <input type="radio" name="premiumModel" value="Premium 1" checked>
+                <img src="premium1.jpg">
+                <p>Premium 1</p>
+            </label>
+
+            <label class="model-item">
+                <input type="radio" name="premiumModel" value="Premium 2">
+                <img src="premium2.jpg">
+                <p>Premium 2</p>
+            </label>
+        </div>
+
+        <div class="price">Rp50.000</div>
+        <a href="#" class="btn" onclick="pesan('Paket Premium','premiumModel')">
+            Pesan Paket Premium
+        </a>
+    </div>
+
+</div>
+
+<div class="info-text">
+    <p>
+        Untuk info lebih lanjut / contoh CV bisa hubungi WhatsApp saya 😊  
+        Jika ada request khusus juga bisa langsung chat.
+    </p>
+
+    <a href="https://api.whatsapp.com/send?phone=6282325008291&text=Halo%20saya%20mau%20tanya%20info%20CV"
+       target="_blank"
+       class="wa-info-btn">
+       Hubungi WhatsApp
+    </a>
+</div>
+
+<footer>
+© 2026 Jasa CV by Stevan
+</footer>
+
+</body>
+</html>
